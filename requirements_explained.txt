@@ -1,0 +1,29 @@
+# === Web Framework & Authentication ===
+Flask==3.0.3
+    - Main backend framework to build routes, APIs, and serve the app.
+Flask-Login==0.6.3
+    - Provides user session management (login, logout, authentication).
+
+# === Database Handling ===
+Flask-SQLAlchemy==3.1.1
+    - ORM that simplifies database operations using Python objects.
+PyMySQL==1.1.1
+    - MySQL database connector used by SQLAlchemy for communication.
+
+# === Document Processing ===
+python-docx==1.1.2
+    - For creating, reading, and modifying Word (.docx) legal documents.
+PyMuPDF==1.24.7
+    - For reading, extracting, and analyzing PDF files.
+
+# === AI & NLP ===
+transformers==4.44.2
+    - Hugging Face library for advanced NLP tasks like summarization and classification.
+torch==2.4.0
+    - Deep learning backend required by transformers to run models.
+
+# === Translation & Language Detection ===
+deep-translator==1.11.4
+    - To translate documents or queries between multiple languages.
+langdetect==1.0.9
+    - Detects the language of a given text automatically.

@@ -1,0 +1,10 @@
+Flask
+Flask-Login
+Flask-SQLAlchemy
+PyMySQL
+python-docx
+PyMuPDF
+transformers
+torch
+deep-translator
+langdetect
