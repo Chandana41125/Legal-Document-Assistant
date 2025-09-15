@@ -1,28 +1,48 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy import text  
+from config import Config
 
+# Initialize Flask app
 app = Flask(__name__)
-
-# Configure DB connection
-app.config['SQLALCHEMY_DATABASE_URI'] = "mysql+pymysql://root:NSCh%40ndu63611@localhost/LEGAL_ASSISTANT"
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config.from_object(Config)
 
 # Initialize DB
 db = SQLAlchemy(app)
 
-# Test DB connection
-try:
-    with app.app_context():
-         db.session.execute(text('SELECT 1')) 
-    print("✅ Database connected successfully!")
-except Exception as e:
-    print("❌ Database connection failed:", e)
-
-# Home Route
-@app.route('/')
+# ------------------ Day-1 ------------------
+@app.route("/")
 def home():
     return "✅ Legal Document Assistant is running!"
 
+
+# ------------------ Day-2 ------------------
+# Create a User model (table)
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+
+    def __repr__(self):
+        return f"<User {self.name}>"
+
+# Create tables
+with app.app_context():
+    db.create_all()
+
+# Route to add a user
+@app.route('/add_user/<username>')
+def add_user(username):
+    new_user = User(name=username)
+    db.session.add(new_user)
+    db.session.commit()
+    return f"👤 User '{username}' added successfully!"
+
+# Route to list all users
+@app.route('/users')
+def list_users():
+    users = User.query.all()
+    return "<br>".join([f"{u.id} - {u.name}" for u in users])
+
+
+# ------------------ Run App ------------------
 if __name__ == "__main__":
     app.run(debug=True)
